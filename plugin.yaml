@@ -1,6 +1,6 @@
 name: aipg-community
 kind: model-provider
-version: 1.0.0
+version: 1.0.1
 description: AI Power Grid — open models through an OpenAI-compatible API (community plugin, unofficial)
 author: speteai
 license: MIT

@@ -34,7 +34,8 @@ model:
 - An `aipg` provider (aliases `ai-power-grid`, `aipowergrid`) selectable with `hermes model`,
   `--provider aipg`, or `/model <model-id> --provider aipg`.
 - The model list comes live from the grid's `/v1/models` endpoint.
-- `qwen38-flash-next-nvfp4` as the fallback and auxiliary model.
+- `qwen38-flash-next-nvfp4` and `gpt-oss-120b` in the model picker when the live list cannot be fetched.
+  Auxiliary tasks use the main model.
 
 It is a plain provider profile: no tools, no hooks, no middleware.
 
@@ -98,10 +99,13 @@ a chat platform, the 10-minute timeout, clips longer than 2 seconds through this
 
 ## Known limits
 
-- `gpt-oss-120b` is listed by the grid but does not work for agent runs at the moment: on multi-step
-  tasks its tool call comes back inside the reasoning text, and the run ends without a reply
-  ([aipg-documentation#70](https://github.com/AIPowerGrid/aipg-documentation/issues/70)). Use
-  `qwen38-flash-next-nvfp4`.
+- Which text models are online changes with the operators' workers; `GET /v1/models` lists them. On
+  2026-12-02 only `gpt-oss-120b` was online, and requests for `qwen38-flash-next-nvfp4` returned HTTP 404
+  "not available"; then choose `gpt-oss-120b` with `hermes model` or in `config.yaml`.
+- `gpt-oss-120b` returns tool calls since a fix on 2026-11-16
+  ([aipg-documentation#70](https://github.com/AIPowerGrid/aipg-documentation/issues/70)), but on multi-step
+  tasks it skips the last step in some runs and says it was done. Check the result. Not re-tested in Hermes
+  with this plugin.
 - `grid/qwen3:8b` has an 8,192-token context, which is too small for Hermes.
 - Hermes showed the cost of the test run as unknown. The grid's prices are at
   `https://api.aipowergrid.io/v1/pricing`; the account balance shows the real charge.

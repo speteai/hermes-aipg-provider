@@ -82,6 +82,9 @@ On 2026-11-15, Hermes Agent v0.23.1 on Linux x64, against the live grid:
   installed plugin, with the key in `.env` and with the key as an environment variable.
 - With `provider: "aipg"` and `qwen38-flash-next-nvfp4`, the agent wrote a Python script, ran it and
   wrote the result to a file (27 s, 4 model calls, about 52,000 tokens).
+- On 2026-12-04, plugin as of commit d37dd3e, `provider: "aipg"` and `qwen4-35b-a3b`: the same task (write a
+  script that sums `items.csv`, run it, write the number to `report.txt`) in 4 of 4 runs, 66 to 81 s each,
+  4 to 5 model calls and about 52,000 to 65,000 tokens per run.
 
 Not tested: Windows, macOS, the desktop app, long sessions.
 
@@ -103,8 +106,8 @@ a chat platform, the 10-minute timeout, clips longer than 2 seconds through this
 - Which text models are online changes with the operators' workers; `GET /v1/models` lists them. On
   2026-12-02 only `gpt-oss-120b` was online, and requests for `qwen38-flash-next-nvfp4` returned HTTP 404
   "not available"; then choose a listed model with `hermes model` or in `config.yaml`. `qwen4-35b-a3b` came
-  online on 2026-12-04 and finished the four-step test task in Goose in 4 of 4 runs and in OpenClaw in 3 of 3;
-  not tested in Hermes.
+  online on 2026-12-04 and finished the four-step test task in Hermes with this plugin in 4 of 4 runs (see
+  *Tested*), in Goose in 4 of 4 and in OpenClaw in 3 of 3.
 - `gpt-oss-120b` returns tool calls since a fix on 2026-11-16
   ([aipg-documentation#70](https://github.com/AIPowerGrid/aipg-documentation/issues/70)), but on multi-step
   tasks it skips the last step in some runs and says it was done. Check the result. Not re-tested in Hermes

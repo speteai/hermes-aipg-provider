@@ -103,7 +103,8 @@ a chat platform, the 10-minute timeout, clips longer than 2 seconds through this
 - Which text models are online changes with the operators' workers; `GET /v1/models` lists them. On
   2026-12-02 only `gpt-oss-120b` was online, and requests for `qwen38-flash-next-nvfp4` returned HTTP 404
   "not available"; then choose a listed model with `hermes model` or in `config.yaml`. `qwen4-35b-a3b` came
-  online on 2026-12-04 and finished the four-step test task in Goose in 4 of 4 runs; not tested in Hermes.
+  online on 2026-12-04 and finished the four-step test task in Goose in 4 of 4 runs and in OpenClaw in 3 of 3;
+  not tested in Hermes.
 - `gpt-oss-120b` returns tool calls since a fix on 2026-11-16
   ([aipg-documentation#70](https://github.com/AIPowerGrid/aipg-documentation/issues/70)), but on multi-step
   tasks it skips the last step in some runs and says it was done. Check the result. Not re-tested in Hermes

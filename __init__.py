@@ -12,7 +12,7 @@ aipg = ProviderProfile(
     # No default_aux_model: which models are online changes with the operators' workers, so a fixed id
     # goes stale (qwen38-flash-next-nvfp4 was offline from 2026-11-28). Empty = auxiliary tasks use the main model.
     # fallback_models only fill the /model picker when the live list cannot be fetched.
-    fallback_models=("qwen38-flash-next-nvfp4", "gpt-oss-120b"),
+    fallback_models=("qwen38-flash-next-nvfp4", "qwen4-35b-a3b", "gpt-oss-120b"),
 )
 
 register_provider(aipg)

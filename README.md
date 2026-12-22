@@ -25,7 +25,7 @@ and select the provider, for example in `~/.hermes/config.yaml`:
 
 ```yaml
 model:
-  default: "qwen38-flash-next-nvfp4"
+  default: "gpt-oss-120b"   # a model that GET /v1/models lists
   provider: "aipg"
 ```
 
@@ -37,8 +37,13 @@ model:
 - `qwen38-flash-next-nvfp4`, `qwen4-35b-a3b` and `gpt-oss-120b` in the model picker when the live list cannot be
   fetched.
   Auxiliary tasks use the main model.
+- For `gpt-oss-120b` only (from 1.0.2): when the last message of a request is a tool result, the plugin adds a
+  short user message after it, marked as an automatic note, that asks the model to check that every requested
+  step was really done by a tool call. This model otherwise sometimes says a file was written without writing
+  it. The note goes into the request only, not into the stored conversation. Text and measurements:
+  [aipg-agent-guides](https://github.com/speteai/aipg-agent-guides#what-helps-a-note-after-the-last-tool-result-2026-12-22).
 
-It is a plain provider profile: no tools, no hooks, no middleware.
+It is a provider profile: no tools, no plugin hooks, no middleware.
 
 ## Video (optional second plugin)
 
@@ -85,6 +90,10 @@ On 2026-11-15, Hermes Agent v0.23.1 on Linux x64, against the live grid:
 - On 2026-12-04, plugin as of commit d37dd3e, `provider: "aipg"` and `qwen4-35b-a3b`: the same task (write a
   script that sums `items.csv`, run it, write the number to `report.txt`) in 4 of 4 runs, 66 to 81 s each,
   4 to 5 model calls and about 52,000 to 65,000 tokens per run.
+- On 2026-12-22, Hermes Agent v1.0.8, `provider: "aipg"` and `gpt-oss-120b`, the same task: version 1.0.2 in 4 of
+  4 runs (34 to 126 s, 5 to 7 model calls), version 1.0.1 without the note in 3 of 4 runs (57 to 125 s, 8 model
+  calls). A run through a logging pass-through showed the note once at the end of every request that follows
+  a tool result, and it was not saved as a message (once the model quoted it in its own reasoning, which Hermes saves).
 
 Not tested: Windows, macOS, the desktop app, long sessions.
 
@@ -110,8 +119,9 @@ a chat platform, the 10-minute timeout, clips longer than 2 seconds through this
   *Tested*), in Goose in 4 of 4 and in OpenClaw in 3 of 3.
 - `gpt-oss-120b` returns tool calls since a fix on 2026-11-16
   ([aipg-documentation#70](https://github.com/AIPowerGrid/aipg-documentation/issues/70)), but on multi-step
-  tasks it skips the last step in some runs and says it was done. Check the result. Not re-tested in Hermes
-  with this plugin.
+  tasks it skips the last step in some runs and says it was done. The note added since 1.0.2 makes that rarer
+  (see *What it adds*); it was measured on one task with few runs, so check results that matter. The model
+  name `auto` does not get the note.
 - `grid/qwen3:8b` has an 8,192-token context, which is too small for Hermes.
 - Hermes showed the cost of the test run as unknown. The grid's prices are at
   `https://api.aipowergrid.io/v1/pricing`; the account balance shows the real charge.
